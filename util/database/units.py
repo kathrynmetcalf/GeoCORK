@@ -79,6 +79,7 @@ class AnalyticalUnits(Enum):
     PARTS_PER_MILLION = ('Parts per million', 'ppm', 'Concentration in parts per million (mg/kg or μg/g)')
     PARTS_PER_BILLION = ('Parts per billion', 'ppb', 'Concentration in parts per billion (μg/kg or ng/g)')
     PARTS_PER_TRILLION = ('Parts per trillion', 'ppt', 'Concentration in parts per trillion (ng/kg or pg/g)')
+    PARTS_PER_QUADRILLION = ('Parts per quadrillion', 'ppq', 'Concentration in parts per quadrillion (pg/kg or fg/g)')
     WEIGHT_PERCENT = ('Weight percent', 'wt%', 'Concentration as a percentage by weight')
     MICROGRAMS_PER_GRAM = ('Micrograms per gram', 'μg/g', 'Concentration in micrograms per gram (equivalent to ppm)')
     NANOGRAMS_PER_GRAM = ('Nanograms per gram', 'ng/g', 'Concentration in nanograms per gram (equivalent to ppb)')
@@ -96,8 +97,12 @@ class AnalyticalUnits(Enum):
     INITIAL_RATIO = ('Initial ratio', 'initial',
                      'Isotope ratio corrected for radiogenic ingrowth back to time of formation')
     ATOMIC_PERCENT = ('Atomic percent', 'at%', 'Isotope abundance as a percentage of total atoms of that element')
+    MOL_PERCENT = ('Molecular percent', 'mol%', 'Proportion as a percentage of total moles (e.g., mineral end members)')
     FRACTIONAL_ABUNDANCE = ('Fractional abundance', 'fraction',
                             'Isotope abundance as a decimal fraction of total atoms of that element')
+    CUBICCMSTP_PER_GRAM = ('Cubic centimeters STP per gram', 'ccSTP/g', 'Gas volume at standard temperature and pressure per gram')
+    BECQUERELS_PER_KILOGRAM = ('Becquerels per kilogram', 'Bq/kg', 'Radioactivity in decays per second per kilogram')
+    DISINTEGRATIONS_PERMIN_PERGRAM = ('Disintegrations per minute per gram', 'dpm/g', 'Radioactivity in decays per minute per gram')
 
 analytical_units = [member.value for member in AnalyticalUnits]
 

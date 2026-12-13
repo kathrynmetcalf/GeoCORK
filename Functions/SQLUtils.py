@@ -701,6 +701,7 @@ geochemical_analyte_classes = [
     ('activity', 'analyte reported as activity'),
     ('delta value', 'analyte reported as delta value'),
     ('epsilon value', 'analyte reported as epsilon value'),
+    ('end member', 'proportion of a mineral end member in a solid solution'),
     ('other', 'other analyte')
 ]
 '''Classes of analytes use in the dictionary below. Used to group analytes.'''
@@ -811,11 +812,13 @@ geochemical_analytes = [
     # Oxides
     ('Dialuminum dioxide', 'Al2O2', 'Dialuminum dioxide', 'oxide'),
     ('Aluminium oxide', 'Al2O3', 'aluminium oxide', 'oxide'),
+    ('Arsenic trioxide', 'As2O3', 'arsenic trioxide', 'oxide'),
     ('Barium oxide', 'BaO', 'barium oxide', 'oxide'),
     ('Carbon dioxide', 'CO2', 'carbon dioxide', 'oxide'),
     ('Calcium oxide', 'CaO', 'calcium oxide', 'oxide'),
     ('Cerium oxide', 'Ce2O3', 'cerium oxide', 'oxide'),
     ('Cerium dioxide', 'CeO2', 'cerium dioxide', 'oxide'),
+    ('Dichlorine monoxide', 'Cl2O', 'dichlorine monoxide', 'oxide'),
     ('Cobalt oxide', 'CoO', 'cobalt oxide', 'oxide'),
     ('Chromium oxide', 'Cr2O3', 'chromium oxide', 'oxide'),
     ('Cu2O', 'Cu2O', 'copper(i) oxide (cuprous oxide)', 'oxide'),
@@ -839,6 +842,7 @@ geochemical_analytes = [
     ('Magnesium oxide', 'MgO', 'magnesium oxide', 'oxide'),
     ('Manganese tetroxide', 'Mn3O4', 'manganese tetroxide', 'oxide'),
     ('Manganese oxide', 'MnO', 'manganese oxide', 'oxide'),
+    ('Molybdenum trioxide', 'MoO3', 'molybdenum trioxide', 'oxide'),
     ('Nitrogen dioxide', 'NO2', 'nitrogen dioxide', 'oxide'),
     ('Nitrate', 'NO3', 'nitrate', 'oxide'),
     ('Sodium oxide', 'Na2O', 'sodium oxide', 'oxide'),
@@ -862,6 +866,7 @@ geochemical_analytes = [
     ('Samarium oxide', 'Sm2O3', 'samarium oxide', 'oxide'),
     ('Strontium oxide', 'SrO', 'strontium oxide', 'oxide'),
     ('Tantalum oxide', 'Ta2O5', 'tantalum oxide', 'oxide'),
+    ('Tin dioxide', 'SnO2', 'tin dioxide', 'oxide'),
     ('Terbium oxide', 'Tb2O3', 'terbium oxide', 'oxide'),
     ('Thorium monoxide', 'ThO', 'thorium monoxide', 'oxide'),
     ('Thorium dioxide', 'ThO2', 'thorium dioxide', 'oxide'),
@@ -870,6 +875,7 @@ geochemical_analytes = [
     ('Titanium oxide', 'TiO2', 'titanium oxide', 'oxide'),
     ('Thulium oxide', 'Tm2O3', 'thulium oxide', 'oxide'),
     ('Uranium oxide', 'UO2', 'uranium oxide', 'oxide'),
+    ('Vanadium dioxide', 'VO2', 'vanadium dioxide', 'oxide'),
     ('Vanadium sesquioxide', 'V2O3', 'vanadium sesquioxide', 'oxide'),
     ('Vanadium pentoxide', 'V2O5', 'vanadium pentoxide', 'oxide'),
     ('Tungsten trioxide', 'WO3', 'tungsten trioxide', 'oxide'),
@@ -877,6 +883,7 @@ geochemical_analytes = [
     ('Yttrium oxide', 'YO2', 'yttrium oxide', 'oxide'),
     ('Ytterbium oxide', 'Yb2O3', 'ytterbium oxide', 'oxide'),
     ('Zinc oxide', 'ZnO', 'zinc oxide', 'oxide'),
+    ('Zinc peroxide', 'ZnO2', 'zinc peroxide', 'oxide'),
     ('Zirconium pentoxide', 'Zr2O3', 'zirconium pentoxide', 'oxide'),
     ('Zirconium oxide', 'ZrO2', 'zirconium oxide', 'oxide'),
 
@@ -905,6 +912,10 @@ geochemical_analytes = [
     ('Ar40/Ar39', 'Ar40/Ar39', 'ratio of argon isotopes Ar-40 to Ar-39', 'isotopic ratio'),
     ('Ar40/He4', 'Ar40/He4', 'ratio of argon isotopes Ar-40 to helium isotope He-4', 'isotopic ratio'),
     ('Ar40*/Ar39_K', 'Ar40*/Ar39_K', 'ratio of argon isotopes, radiogenic Ar-40 to Ar-39 produced from K', 'isotopic ratio'),
+
+    # Isotope system: Ag
+    ('Silver isotope Ag107', 'Ag107', 'silver isotope Ag107', 'isotope'),
+    ('Silver isotope Ag109', 'Ag109', 'silver isotope Ag109', 'isotope'),
 
     # Isotope system: B
     ('B11/B10', 'B11/B10', 'ratio of boron isotopes B-11 to B-10', 'isotopic ratio'),
@@ -941,15 +952,26 @@ geochemical_analytes = [
     # Isotope system: Co
     ('Cobalt isotope Co-56', 'Co56', 'cobalt isotope Co-56', 'isotope'),
 
+    # Isotope system: Cr
+    ('Chromium isotope Cr52', 'Cr52', 'chromium isotope Cr52', 'isotope'),
+    ('Chromium isotope Cr53', 'Cr53', 'chromium isotope Cr53', 'isotope'),
+    ('DELTA_Cr53', 'DELTA_Cr53', 'calculated as (Cr53/Cr52_sample / Cr53/Cr52_std - 1)*1000', 'delta value'),
+
     # Isotope system: Cs
     ('Cesium isotope Cs-137 reported as activity', 'Cs137_Activity', 'cesium isotope Cs-137 reported as activity', 'activity'),
 
     # Isotope system: Cu
     ('DELTA_Cu65', 'DELTA_Cu65', 'calculated as (Cu65/Cu63_sample / Cu65/Cu63_NIST-976 - 1)*1000', 'delta value'),
+    ('Copper isotope Cu63', 'Cu63', 'copper isotope Cu63', 'isotope'),
+    ('Copper isotope Cu65', 'Cu65', 'copper isotope Cu65', 'isotope'),
 
     # Isotope system: Fe
     ('DELTA_Fe56', 'DELTA_Fe56', 'calculated as (Fe56/Fe54_ sample / Fe56/Fe54_IRMM-014 -1)*1000', 'delta value'),
     ('DELTA_Fe57', 'DELTA_Fe57', 'calculated as (Fe57/Fe54_sample / Fe57/Fe54_IRMM-014 -1)*1000', 'delta value'),
+
+    # Isotope system: Ga
+    ('Gallium isotope Ga69', 'Ga69', 'gallium isotope Ga69', 'isotope'),
+    ('Gallium isotope Ga71', 'Ga71', 'gallium isotope Ga71', 'isotope'),
 
     # Isotope system: Gd
     ('Gd155/Sm152', 'Gd155/Sm152', 'ratio of gadolinium isotope Gd155 to samarium isotope Sm152', 'isotopic ratio'),
@@ -1029,6 +1051,8 @@ geochemical_analytes = [
 
     # Isotope system: Mo
     ('DELTA_Mo98', 'DELTA_Mo98', 'calculated as (Mo98/Mo95_sample / Mo98/Mo95_std - 1)*1000', 'delta value'),
+    ('Molybdenum isotope Mo95', 'Mo95', 'molybdenum isotope Mo95', 'isotope'),
+    ('Molybdenum isotope Mo98', 'Mo98', 'molybdenum isotope Mo98', 'isotope'),
 
     # Isotope system: N
     ('N2/Ar36', 'N2/Ar36', 'ratio of nitrogen isotope N2 to argon isotope Ar36', 'isotopic ratio'),
@@ -1071,6 +1095,8 @@ geochemical_analytes = [
 
     # Isotope system: Ni
     ('DELTA_Ni60', 'DELTA_Ni60', 'calculated as (Ni60/Ni58_sample / Ni60/Ni58_std - 1)*1000', 'delta value'),
+    ('Nickel isotope Ni60', 'Ni60', 'nickel isotope Ni60', 'isotope'),
+    ('Nickel isotope Ni61', 'Ni61', 'nickel isotope Ni61', 'isotope'),
 
     # Isotope system: O
     ('O17/O16', 'O17/O16', 'ratio of oxygen isotopes O17 to O16', 'isotopic ratio'),
@@ -1081,6 +1107,8 @@ geochemical_analytes = [
 
     # Isotope system: Os
     ('Osmium isotope Os188', 'Os188', 'osmium isotope Os188', 'isotope'),
+    ('Osmium isotope Os187', 'Os187', 'osmium isotope Os187', 'isotope'),
+    ('Osmium isotope Os192', 'Os192', 'osmium isotope Os192', 'isotope'),
     ('Os184/Os188', 'Os184/Os188', 'ratio of osmium isotopes Os184 to Os188', 'isotopic ratio'),
     ('Os186/Os188', 'Os186/Os188', 'ratio of osmium isotopes Os186 to Os188', 'isotopic ratio'),
     ('Os187/Os186', 'Os187/Os186', 'ratio of osmium isotopes Os187 to Os186', 'isotopic ratio'),
@@ -1135,6 +1163,7 @@ geochemical_analytes = [
     ('Pb210/U238', 'Pb210/U238', 'ratio of lead isotope Pb210 to uranium isotope U238', 'isotopic ratio'),
     ('Lead isotope Pb210, reported as activity', 'Pb210_ACTIVITY', 'lead isotope Pb210, reported as activity', 'activity'),
     ('Pb210/Ra226_ACTIVITY', 'Pb210/Ra226_ACTIVITY', 'ratio of lead isotope Pb210 to radium isotope Ra226, reported as activity', 'activity'),
+    ('Pb210/Th230_ACTIVITY', 'Pb210/Th230_ACTIVITY', 'ratio of lead isotope Pb210 to thorium isotope Th230, reported as activity', 'activity'),
 
     # Isotope system: Po
     ('Polonium isotope Po210', 'Po210', 'polonium isotope Po210', 'isotope'),
@@ -1188,6 +1217,8 @@ geochemical_analytes = [
 
     # Isotope system: Sr
     ('Strontium isotope 86', 'Sr86', 'strontium isotope 86', 'isotope'),
+    ('Strontium isotope 87', 'Sr87', 'strontium isotope 86', 'isotope'),
+    ('Strontium isotope 88', 'Sr88', 'strontium isotope 88', 'isotope'),
     ('Sr84/Sr86', 'Sr84/Sr86', 'ratio of strontium isotopes Sr84 to Sr86', 'isotopic ratio'),
     ('Sr84/Sr88', 'Sr84/Sr88', 'ratio of strontium isotopes Sr84 to Sr88', 'isotopic ratio'),
     ('Sr86/Sr88', 'Sr86/Sr88', 'ratio of strontium isotopes Sr86 to Sr88', 'isotopic ratio'),
@@ -1222,6 +1253,8 @@ geochemical_analytes = [
 
     # Isotope system: Ti
     ('DELTA_Ti49', 'DELTA_Ti49', 'calculated as (Ti49/Ti47_sample / Ti49/Ti47_std - 1)*1000', 'delta value'),
+    ('Titanium isotope Ti47', 'Ti47', 'titanium isotope Ti47', 'isotope'),
+    ('Titanium isotope Ti49', 'Ti49', 'titanium isotope Ti49', 'isotope'),
 
     # Isotope system: Tl
     ('Tl203/Tl205', 'Tl203/Tl205', 'ratio of thallium isotopes Tl203 to Tl205', 'isotopic ratio'),
@@ -1251,6 +1284,7 @@ geochemical_analytes = [
     ('Uranium isotope U238, reported as activity', 'U238_ACTIVITY', 'uranium isotope U238, reported as activity', 'activity'),
     ('U238/Th230_ACTIVITY', 'U238/Th230_ACTIVITY', 'ratio of uranium isotope U238 to thorium isotope Th230, reported as activity', 'activity'),
     ('U238/Th232_ACTIVITY', 'U238/Th232_ACTIVITY', 'ratio of uranium isotope U238 to thorium isotope Th232, reported as activity', 'activity'),
+    ('U238/U234_ACTIVITY', 'U238/U234_ACTIVITY', 'ratio of uranium isotopes U238 to U234, reported as activity', 'activity'),
     ('DELTA_U234', 'DELTA_U234', 'calculated as (U234/U238_sample / U234/U238_secular_equilibrium - 1)*1000', 'delta value'),
     ('DELTA_U238', 'DELTA_U238', 'calculated as (U238/U235_sample / U238/U235_secular_equilibrium - 1)*1000', 'delta value'),
 
@@ -1301,6 +1335,37 @@ geochemical_analytes = [
     # Isotope system: Zn
     ('DELTA_Zn66', 'DELTA_Zn66', 'calculated as (Zn66/Zn64_sample / Zn66/Zn64_std - 1)*1000', 'delta value'),
     ('DELTA_Zn68', 'DELTA_Zn68', 'calculated as (Zn68/Zn64_sample / Zn68/Zn64_std - 1)*1000', 'delta value'),
+    ('Zinc isotope Zn66', 'Zn66', 'zinc isotope Zn66', 'isotope'),
+    ('Zinc isotope Zn67', 'Zn67', 'zinc isotope Zn67', 'isotope'),
+    ('Zinc isotope Zn68', 'Zn68', 'zinc isotope Zn68', 'isotope'),
+
+    # Spinel-group and associated end members (abbreviation = mineral name + [EM], following Min[EM])
+    ('Chromite end member', 'Chromite[EM]', 'chromite end member, FeCr2O4', 'end member'),
+    ('Coulsonite end member', 'Coulsonite[EM]', 'coulsonite end member, FeV2O4', 'end member'),
+    ('Forsterite end member', 'Forsterite[EM]', 'forsterite end member, Mg2SiO4', 'end member'),
+    ('Franklinite end member', 'Franklinite[EM]', 'franklinite end member, ZnFe2O4', 'end member'),
+    ('Gahnite end member', 'Gahnite[EM]', 'gahnite end member, ZnAl2O4', 'end member'),
+    ('Galaxite end member', 'Galaxite[EM]', 'galaxite end member, MnAl2O4', 'end member'),
+    ('Hematite end member', 'Hematite[EM]', 'hematite end member, Fe2O3', 'end member'),
+    ('Hercynite end member', 'Hercynite[EM]', 'hercynite end member, FeAl2O4', 'end member'),
+    ('Ilmenite end member', 'Ilmenite[EM]', 'ilmenite end member, FeTiO3', 'end member'),
+    ('Jacobsite end member', 'Jacobsite[EM]', 'jacobsite end member, MnFe2O4', 'end member'),
+    ('Karelianite end member', 'Karelianite[EM]', 'karelianite end member, V2O3', 'end member'),
+    ('Maghemite end member', 'Maghemite[EM]', 'maghemite end member, gamma-Fe2O3', 'end member'),
+    ('Mg-chromite end member', 'Mg-Chromite[EM]',
+     'magnesiochromite end member, MgCr2O4, as reported under the name Mg-chromite', 'end member'),
+    ('Magnesioferrite end member', 'Magnesioferrite[EM]', 'magnesioferrite end member, MgFe2O4', 'end member'),
+    ('Manganochromite end member', 'Manganochromite[EM]', 'manganochromite end member, MnCr2O4', 'end member'),
+    ('Magnetite end member', 'Magnetite[EM]', 'magnetite end member, Fe3O4', 'end member'),
+    ('Nichromite end member', 'Nichromite[EM]', 'nichromite end member, NiCr2O4', 'end member'),
+    ('Picrochromite end member', 'Picrochromite[EM]',
+     'magnesiochromite end member, MgCr2O4, as reported under the name picrochromite', 'end member'),
+    ('Picotite end member', 'Picotite[EM]', 'picotite (chromian spinel variety) end member', 'end member'),
+    ('Pleonaste end member', 'Pleonaste[EM]', 'pleonaste (Mg-Fe spinel variety) end member', 'end member'),
+    ('Qandilite end member', 'Qandilite[EM]', 'qandilite end member, Mg2TiO4', 'end member'),
+    ('Spinel end member', 'Spinel[EM]', 'spinel sensu stricto end member, MgAl2O4', 'end member'),
+    ('Trevorite end member', 'Trevorite[EM]', 'trevorite end member, NiFe2O4', 'end member'),
+    ('Ulvospinel end member', 'Ulvospinel[EM]', 'ulvospinel end member, Fe2TiO4', 'end member'),
 
     # Compounds and other
     ('Acetate', 'Acetate', 'acetate', 'compound'),

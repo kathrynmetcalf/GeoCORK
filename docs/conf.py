@@ -146,7 +146,7 @@ html_theme_options = {
     **_logos,
     'sidebar_hide_name': bool(_logos),  # show the text title only when there is no logo
     'navigation_with_keys': True,
-    'source_repository': 'https://github.com/OWNER/GeoCORK/',  # TODO: set the real GitHub owner
+    'source_repository': 'https://github.com/kathrynmetcalf/GeoCORK/',
     'source_branch': 'main',
     'source_directory': 'docs/',
 }
